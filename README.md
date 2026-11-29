@@ -36,14 +36,6 @@ flowchart LR
 
 The whole app is static HTML, CSS and vanilla JavaScript. There is no framework, no build step and there are no runtime dependencies. See **[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)** for a walkthrough of every part.
 
-## Hard problems I solved
-
-1. **Tempo detection without a library.** An onset-strength envelope (log energy of a low-passed signal, half-wave rectified and normalized against a moving average) is autocorrelated over the lags for 70 to 190 BPM. Candidates are scored with their 2× and 4× harmonics and a log-normal prior around 125 BPM, which stops half-time and double-time mistakes. A phase search then aligns the beat grid. On synthetic loops from 85 to 170 BPM the worst error is **0.23%** ([results](docs/RESULTS.md)).
-2. **Endless visuals that still look designed.** Scenes are built from a seeded RNG, so any scene can be reproduced from one 32-bit number. Weighted pools per style family, a "busy" budget, a cap on heavy effects, rules for light palettes and a recency penalty keep random combinations from turning to mush or repeating.
-3. **Nothing overlaps, nothing gets cut off.** Every object declares its worst-case animated size. A layout solver tries centered arrangements (row, column, triangle) inside the space left free by HUD elements, with an 18 px gap. Orbit rings resize to clear the objects or are dropped. Tests check 1,000 random scenes and the animated pixel extents of the 3D objects.
-4. **A 3D look without a 3D engine.** The solids, knots and the block city use a small hand-written rotation and projection kit with painter's sorting and Lambert shading. Flat sprites are rendered offscreen, extruded into a thick slab from their own silhouette, tilted and given a moving highlight.
-5. **Recording what you see.** The WebGL canvas and the Web Audio output are captured into two MediaRecorders at once (with and without audio), so the download popup can offer both versions instantly.
-
 ## Results
 
 | | |
