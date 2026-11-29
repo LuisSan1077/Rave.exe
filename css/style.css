@@ -118,7 +118,7 @@ body{margin:0;color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,sans-ser
 .wrap{max-width:1100px;margin:auto;padding:0 max(3vw,12px)}
 header{display:flex;align-items:end;padding:18px var(--gut) 0}
 .wins{padding-inline:var(--gut)}
-h1{font:400 clamp(52px,8vw,84px)/.9 VT323,monospace;margin:0;color:#fff;text-shadow:0 2px 0 #1a8fe0,0 4px 0 #0b5c96,0 0 22px rgba(255,255,255,.9),0 10px 22px rgba(11,58,92,.35)}
+h1{font:400 clamp(52px,8vw,84px)/.9 VT323,monospace;margin:0;color:#fff;-webkit-text-stroke:1.5px #0b3a5c;paint-order:stroke fill;text-shadow:0 0 1px #0b3a5c,0 2px 0 #1a8fe0,0 4px 0 #0b5c96,0 0 22px rgba(255,255,255,.9),0 10px 22px rgba(11,58,92,.35)}
 header p{margin:0;max-width:40ch;font-weight:500}
 .mac3d{--c1:#f5efe3;--c2:#e7dfcf;--c3:#d4cab4;--c4:#bcb198;--md:26cqw;--bh:8cqw;--bd:46cqw;--kd:19cqw;container-type:inline-size;position:relative;max-width:1000px;margin:calc(6px + 4cqw) auto 0;pointer-events:none}
 .night .mac3d{--c1:#ece2f6;--c2:#d6c8e8;--c3:#bba8d6;--c4:#9a84be}
@@ -251,3 +251,7 @@ textarea{font:400 16px/1.4 'Space Grotesk',sans-serif;width:100%;min-height:110p
 .dlg h2{font:400 40px/1 VT323,monospace;margin:0;color:#1a8fe0;text-shadow:0 2px 0 #0b5c96}
 .steps{margin:0;padding-left:1.3em;display:grid;gap:8px}
 @media(prefers-reduced-motion:reduce){.dlg{animation:none}}
+
+/* touch targets */
+@media (pointer:coarse),(max-width:760px){button,.btn,.insert .card button{min-height:44px}}
+.night h1{-webkit-text-stroke:1.5px #3a0a52}

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAVE.EXE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <meta name="description" content="RAVE.EXE: drop in a song and get endless, beat-synced procedurally generated visuals on a retro 3D computer. Built with Web Audio, Canvas 2D and WebGL.">
 <meta property="og:title" content="RAVE.EXE">
 <meta property="og:description" content="A browser music visualizer that analyzes your track and generates visuals that never repeat.">
@@ -49,7 +48,7 @@
 <div class="bbl"><div class="px" style="--pf:.3"><div class="bigbub dl"><div class="bub"><i></i></div></div></div></div>
 </div><div class="props" id="props"></div></div>
 <header><h1>RAVE.EXE</h1></header>
-<div class="wrap">
+<div class="wrap" role="main" id="main">
 <div class="mac3d" id="mac3d"><div class="stage"><div class="macbox" id="macbox">
 <div class="f mside" aria-hidden="true"></div><div class="f mtop" aria-hidden="true"></div>
 <div class="monitor" id="monitor">
@@ -66,7 +65,7 @@
 <div class="f mfloor" aria-hidden="true"></div>
 </div></div></div>
 </div>
-<div class="wins">
+<div class="wins" role="region" aria-label="Player, analysis and settings">
   <section class="win"><div class="bar"><span>now_playing.exe</span><span><i></i><i></i><i></i></span></div><div class="body">
     <div class="lcd"><div class="lcd-row"><div class="nm" id="nm"><span id="nmTxt">No track loaded</span></div><span class="rec" id="recDot" hidden>● REC</span></div>
       <div class="lcd-row"><span class="time" id="time">0:00 / 0:00</span><span class="lcd-tag" id="lcdTag">NO DISC</span></div></div>
