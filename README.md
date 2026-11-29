@@ -1,5 +1,7 @@
 # RAVE.EXE
 
+[![Tests](https://github.com/LuisSan1077/Rave.exe/actions/workflows/test.yml/badge.svg)](https://github.com/LuisSan1077/Rave.exe/actions/workflows/test.yml) [![Live demo](https://img.shields.io/badge/live-demo-ff4fe0)](https://luissan1077.github.io/Rave.exe/) ![No dependencies](https://img.shields.io/badge/dependencies-0-2b9be8)
+
 **Drop in a song and watch a retro computer generate visuals that never repeat, synced to the beat.**
 
 RAVE.EXE analyzes any MP3, WAV, M4A, OGG or FLAC file right in the browser: it finds the tempo, maps the song's energy, spots the drops and guesses the genre. Then it builds an endless stream of procedurally generated visuals that change on the bar and switch on every drop, and it records the show so you can download it as a video.
