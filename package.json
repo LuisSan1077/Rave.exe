@@ -1,0 +1,16 @@
+{
+  "name": "rave-exe",
+  "version": "1.0.0",
+  "description": "Browser music visualizer: analyzes a track and generates beat-synced, never-repeating visuals.",
+  "private": true,
+  "scripts": {
+    "start": "http-server . -p 4173 -c-1 -s",
+    "test": "playwright test",
+    "bench": "node tests/bench.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "http-server": "^14.1.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAVE.EXE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<meta name="description" content="RAVE.EXE: drop in a song and get endless, beat-synced procedurally generated visuals on a retro 3D computer. Built with Web Audio, Canvas 2D and WebGL.">
+<meta property="og:title" content="RAVE.EXE">
+<meta property="og:description" content="A browser music visualizer that analyzes your track and generates visuals that never repeat.">
+<meta property="og:image" content="docs/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%226%22 y=%226%22 width=%2252%22 height=%2242%22 rx=%228%22 fill=%22%23efe8d8%22/%3E%3Crect x=%2212%22 y=%2212%22 width=%2240%22 height=%2230%22 rx=%224%22 fill=%22%23111%22/%3E%3Cpath d=%22M18 34l7-10 6 7 5-5 9 8%22 stroke=%22%23ff4fe0%22 stroke-width=%223%22 fill=%22none%22/%3E%3Crect x=%2214%22 y=%2250%22 width=%2236%22 height=%228%22 rx=%222%22 fill=%22%23d4cab4%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="bgscene" class="scene" aria-hidden="true"><div class="bg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hcity" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeeff"/><stop offset=".5" stop-color="#5fb2ec"/><stop offset="1" stop-color="#2f7fc4"/></linearGradient>
+<linearGradient id="h1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6ee7a"/><stop offset="1" stop-color="#5fbf2e"/></linearGradient>
+<linearGradient id="h2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe04a"/><stop offset="1" stop-color="#3f9f1c"/></linearGradient>
+<linearGradient id="h3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd63a"/><stop offset=".6" stop-color="#3d9c18"/><stop offset="1" stop-color="#2d7d10"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#4fb0ee"/></linearGradient>
+<linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4edff"/><stop offset=".3" stop-color="#8fc8f0"/><stop offset="1" stop-color="#4d9fdc"/></linearGradient>
+<linearGradient id="swg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="twg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef5fb"/><stop offset="1" stop-color="#b9cfe0"/></linearGradient>
+<linearGradient id="nmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1580"/><stop offset="1" stop-color="#12032e"/></linearGradient>
+<pattern id="nwin" width="12" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="4" height="6" fill="#ffd36e" opacity=".6"/></pattern>
+<linearGradient id="bfw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff3ff"/><stop offset=".45" stop-color="#2b9be8"/><stop offset="1" stop-color="#0b4f9c"/></linearGradient>
+<linearGradient id="bfn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6f8"/><stop offset=".45" stop-color="#ff3df0"/><stop offset="1" stop-color="#5a1fd0"/></linearGradient>
+<linearGradient id="lfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ff9a"/><stop offset=".5" stop-color="#5fd13a"/><stop offset="1" stop-color="#2d8a12"/></linearGradient>
+<radialGradient id="dg" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#bfeaff" stop-opacity=".6"/><stop offset="1" stop-color="#3fa9f0" stop-opacity=".75"/></radialGradient>
+</defs></svg>
+<div class="sky dl"></div><div class="skygloss dl"></div><div class="nsky nl"></div>
+<div class="ly nl" style="--pf:.03"><div class="stars" id="starsA"></div><div class="stars b" id="starsB"></div></div>
+<div class="rays dl"></div>
+<div class="celest"><div class="sunv" id="sunv" title="Click the sun for night mode"><div class="sunc"></div></div><div class="moonv" id="moonv" title="Click the moon for day mode"><div class="moonc"></div></div></div>
+<div class="floaters" id="floaters">
+<div class="ly dl" style="--pf:.04"><svg class="swoosh" viewBox="0 0 1440 900" preserveAspectRatio="none"><path class="s1" d="M-120 250 C300 90 820 330 1580 120" stroke="url(#swg)" stroke-width="120"/><path class="s2" d="M-120 330 C380 210 900 420 1580 230" stroke="url(#swg)" stroke-width="54"/><path class="s3" d="M-120 170 C420 40 1000 210 1580 60" stroke="url(#swg)" stroke-width="26"/></svg></div>
+<div class="ly dl" style="--pf:.07" id="bokeh"></div>
+<div class="ly" style="--z:600;--pf:0.05"><div class="clouds" id="cl0"></div></div>
+<div class="ly" style="--z:300;--pf:0.09"><div class="clouds" id="cl1"></div></div>
+<div class="ly" style="--z:60;--pf:0.14"><div class="clouds" id="cl2"></div></div>
+<div class="ly dl" style="--pf:.11"><div class="birds" id="birds"></div></div>
+</div>
+<div class="ly dl" style="--z:500;--pf:.08"><svg class="hill" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M-60 144 C40 130 90 80 170 70 C240 62 280 112 350 106 C430 98 470 42 560 40 C650 38 700 106 790 100 C880 94 930 48 1010 50 C1100 52 1140 106 1230 98 C1320 90 1380 62 1500 70 V1400 H-60Z" fill="url(#mtn)"/><path d="M-60 144 C40 130 90 80 170 70 C240 62 280 112 350 106 C430 98 470 42 560 40 C650 38 700 106 790 100 C880 94 930 48 1010 50 C1100 52 1140 106 1230 98 C1320 90 1380 62 1500 70" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/></svg></div>
+<div class="ly nl" style="--z:480;--pf:.1"><svg class="ncity" id="ncity" viewBox="0 0 1440 200" preserveAspectRatio="none"></svg></div>
+<div class="ly nl" style="--z:280;--pf:.14"><svg class="nmnt" id="nmnt" viewBox="0 0 1440 260" preserveAspectRatio="none"></svg></div>
+<div class="ly dl" style="--z:320;--pf:.17"><div id="turbines"></div><svg class="hill" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M-60 214 C220 160 420 230 640 200 C860 170 1060 150 1500 196 V1400 H-60Z" fill="url(#h1g)"/></svg></div>
+<div class="ly dl" style="--z:160;--pf:.23"><svg class="hill" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M-60 262 C260 214 520 290 760 250 C1000 212 1200 230 1500 250 V1400 H-60Z" fill="url(#h2g)"/><ellipse cx="980" cy="300" rx="190" ry="18" fill="url(#lake)" opacity=".9"/></svg></div>
+<div class="glow dl" style="--pf:.12"></div><div class="nglow nl" style="--pf:.14"></div>
+<div class="floor nl" style="--pf:.14"><div class="plane"></div></div>
+<div class="ly dl" style="--z:50;--pf:.3"><svg class="hill" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M-80 330 C300 270 620 360 900 318 C1140 282 1300 300 1520 312 V1400 H-80Z" fill="url(#h3g)"/><path d="M-80 330 C300 270 620 360 900 318 C1140 282 1300 300 1520 312" fill="none" stroke="#c8ff8a" stroke-width="3" opacity=".7"/></svg></div>
+<div class="bbl"><div class="px" style="--pf:.3"><div class="bigbub dl"><div class="bub"><i></i></div></div></div></div>
+</div><div class="props" id="props"></div></div>
+<header><h1>RAVE.EXE</h1></header>
+<div class="wrap">
+<div class="mac3d" id="mac3d"><div class="stage"><div class="macbox" id="macbox">
+<div class="f mside" aria-hidden="true"></div><div class="f mtop" aria-hidden="true"></div>
+<div class="monitor" id="monitor">
+ <div class="bezel">
+  <div class="tube" id="tube"><canvas id="gl" aria-label="Music visualizer"></canvas>
+    <div class="fstip" id="fstip" hidden>Press <b>F</b> for fullscreen</div>
+    <div class="insert" id="insert"><div class="card"><div class="bar"><span>insert_track.exe</span><span><i></i><i></i></span></div><p>Load an MP3, WAV, M4A, OGG or FLAC, or drag it anywhere onto this page.</p><div class="row"><button class="pri" data-load>Load a track</button><button data-demo>Try the demo</button></div></div></div>
+  </div>
+ </div>
+ <div class="chin"><div class="badge"><i aria-hidden="true"></i><span>RAVE.EXE</span></div><span class="knob" aria-hidden="true"></span></div>
+</div>
+<div class="f base" aria-hidden="true"><div class="f btop"></div><div class="f bside"></div><div class="bfront"><span class="grille"></span><span class="floppy"><span class="slot"></span><span class="leds"><span class="led" id="ledP"></span><span class="led" id="ledB"></span><span class="led" id="ledD"></span></span></span></div></div>
+<div class="f kb" aria-hidden="true"><div class="f ktop"><div class="keys" id="keys"></div></div><div class="f kside"></div><div class="f kfront"></div></div>
+<div class="f mfloor" aria-hidden="true"></div>
+</div></div></div>
+</div>
+<div class="wins">
+  <section class="win"><div class="bar"><span>now_playing.exe</span><span><i></i><i></i><i></i></span></div><div class="body">
+    <div class="lcd"><div class="lcd-row"><div class="nm" id="nm"><span id="nmTxt">No track loaded</span></div><span class="rec" id="recDot" hidden>● REC</span></div>
+      <div class="lcd-row"><span class="time" id="time">0:00 / 0:00</span><span class="lcd-tag" id="lcdTag">NO DISC</span></div></div>
+    <div class="transport">
+      <button class="ib" id="rew" aria-label="Back to the start" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ib big pri" id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ib" id="fs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="grid2"><button data-load><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Load track</button><button data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>Demo</button></div>
+    <button class="pri wide" id="dlVid" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download video</button>
+    <p class="note" id="saveNote" aria-live="polite">Plays are recorded automatically with your song. Nothing is saved unless you press Download video.</p>
+    <p class="note">Space plays or pauses, F goes fullscreen.</p>
+  </div></section>
+  <section class="win"><div class="bar"><span>analysis.txt</span><span><i></i><i></i><i></i></span></div><div class="body">
+    <div><div class="genre" id="genre">—</div><div class="note" id="conf">Waiting for a track</div></div>
+    <dl class="kv"><dt>Tempo</dt><dd id="bpm">—</dd><dt>Vibe</dt><dd id="vibe">—</dd><dt>Style</dt><dd id="scene">—</dd><dt>Visual</dt><dd id="vid">—</dd><dt>Transition</dt><dd id="trn">—</dd></dl>
+    <div class="meters idle" id="meters"><div class="m" data-k="b" style="--mc:#3fb6ff"><span>Bass</span><b><i></i></b><output>—</output></div><div class="m" data-k="m" style="--mc:#5fd13a"><span>Mids</span><b><i></i></b><output>—</output></div><div class="m" data-k="h" style="--mc:#a6f4ff"><span>Highs</span><b><i></i></b><output>—</output></div><div class="m" data-k="i" style="--mc:linear-gradient(90deg,#5fd13a,#7fe0ff 50%,#1a8fe0)"><span>Intensity</span><b><i></i></b><output>—</output></div></div>
+    <canvas class="map" id="map" aria-label="Song intensity map. Click to jump."></canvas>
+    <p class="note">The map shows intensity across the song, with ★ at each drop. Click it to jump there.</p>
+  </div></section>
+  <section class="win"><div class="bar"><span>settings.ini</span><span><i></i><i></i><i></i></span></div><div class="body">
+    <div class="row"><button class="pri" id="reroll">New visual</button><button id="hold" aria-pressed="false">Hold this one</button></div>
+    <div><label for="src">Visuals from</label><select id="src"><option value="all">Everything mixed</option><option value="presets">Y2K presets only</option><option value="classics">Classics only</option><option value="generated">Generated only</option></select></div>
+    <div><label for="selScene">Style</label><select id="selScene"><option value="auto">Auto (match the genre)</option><option value="any">Mix of every style</option><option value="y2k">Y2K Pastel</option><option value="neon">Neon</option><option value="chrome">Chrome</option><option value="phosphor">Phosphor</option></select></div>
+    <div><label for="every">New visual every</label><select id="every"><option value="4">4 bars</option><option value="8" selected>8 bars</option><option value="16">16 bars</option><option value="0">Only on drops</option></select></div>
+    <div><label for="trans">Transitions</label><select id="trans"><option value="mixed">Mixed</option><option value="smooth">Smooth</option><option value="glitchy">Glitchy</option><option value="cuts">Hard cuts</option></select></div>
+    <div><label for="selGenre">Genre</label><select id="selGenre"><option value="auto">Auto-detect</option></select></div>
+    <div><label for="fxamt">Effects</label><input type="range" id="fxamt" min="0" max="150" value="100"></div>
+    <div><label for="crt">CRT effect</label><input type="range" id="crt" min="0" max="100" value="75"></div>
+    <div><label for="react">Reactivity</label><input type="range" id="react" min="40" max="160" value="100"></div>
+    <p class="note">Visuals also shift a little every 4 bars, and a new one always starts on a drop.</p>
+  </div></section>
+</div>
+</div>
+<div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="win dlg"><div class="bar"><span>welcome.exe</span><span><i></i><i></i><i></i></span></div><div class="body">
+  <h2 id="wt">Welcome to RAVE.EXE</h2>
+  <ol class="steps">
+    <li><b>Load a track.</b> Pick an MP3, WAV, M4A, OGG or FLAC, drag one anywhere onto the page, or try the demo.</li>
+    <li><b>It listens.</b> It guesses the genre and vibe, finds the tempo and spots the drops.</li>
+    <li><b>Watch it react.</b> Procedurally generated visuals move with the beat, change every few bars and switch on every drop, so you never see the same thing twice.</li>
+    <li><b>Make it yours.</b> In Settings you can hold a visual you like, change the style and tune the effects. Press F for fullscreen and Space to play or pause.</li>
+    <li><b>Keep it.</b> Every play is recorded in the background. Press Download video to save it, with or without your song’s audio. Nothing is saved unless you ask.</li>
+    <li><b>Click the sun for a surprise.</b></li>
+  </ol>
+  <div class="row" style="justify-content:center"><button class="pri" id="wgo">Let’s go</button></div>
+</div></div></div>
+<div class="modal" id="dlAsk" role="dialog" aria-modal="true" aria-labelledby="dlt" hidden><div class="win dlg"><div class="bar"><span>save_video.exe</span><span><i></i><i></i><i></i></span></div><div class="body">
+  <h2 id="dlt">Save your video</h2>
+  <p style="margin:0">Do you want your song’s audio in the video?</p>
+  <div class="row" style="justify-content:center"><button class="pri" data-aud="1">With audio</button><button data-aud="0">Video only</button><button data-aud="x">Cancel</button></div>
+</div></div></div>
+<input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" hidden>
+<script src="src/core.js"></script>
+<script src="src/background.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/analysis.js"></script>
+<script src="src/player.js"></script>
+<script src="src/visuals/canvas.js"></script>
+<script src="src/visuals/classics.js"></script>
+<script src="src/visuals/depth.js"></script>
+<script src="src/visuals/clips.js"></script>
+<script src="src/visuals/math3d.js"></script>
+<script src="src/visuals/layers.js"></script>
+<script src="src/visuals/presets.js"></script>
+<script src="src/visuals/generator.js"></script>
+<script src="src/director.js"></script>
+<script src="src/crt.js"></script>
+<script src="src/meters.js"></script>
+<script src="src/main.js"></script>
+</body></html>
