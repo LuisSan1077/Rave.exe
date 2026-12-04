@@ -40,7 +40,7 @@ function frame(ts){
     gl.uniform1f(U.vhs,fx.vhs*fxk);gl.uniform1f(U.dotsc,fx.dot*Math.min(1,fxk));gl.uniform1f(U.inv,invU*Math.min(1,fxk));gl.uniform1f(U.bloom,fx.bloom*(1+I*.6));gl.uniform1f(U.rgb,fx.rgb*(.5+fxk*.5));
     gl.uniform1f(U.tr,trType);gl.uniform1f(U.tp,tp);gl.uniform3fv(U.c1,hexv(S.P.bg0));gl.uniform3fv(U.c2,hexv(S.P.c[0]));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   if(buf){$('#time').textContent=`${fmt(t)} / ${fmt(dur())}`;}
-  updMeters(live,iv,dt,wall);
+  updMeters(live,iv,dt,wall);skyFrame(wall,F,live);
   if(Math.abs(kick-lastKv)>.03){lastKv=kick;bgEl.style.setProperty('--kick',kick.toFixed(2))}
   $('#ledP').classList.toggle('on',live);$('#ledB').classList.toggle('hot',beat>.5);$('#ledD').classList.toggle('hot',flash>.05);
   if(A&&mapImg){const m=map.getContext('2d');m.drawImage(mapImg,0,0);const q=t/dur()*map.width;m.fillStyle='#0b3a5c';m.fillRect(q-1,0,3,map.height)}

@@ -15,10 +15,10 @@ RAVE.EXE analyzes any MP3, WAV, M4A, OGG or FLAC file right in the browser: it f
 ## What it does
 
 - **Listens to your track.** Tempo and beat grid, a second-by-second intensity curve, drop detection and a genre guess, all computed in about a tenth of a second for a full song.
-- **Generates the visuals.** 60+ layer types (3D solids, a torus knot, an audio-reactive point sphere, a synthwave terrain flyover, a 3D equalizer city, starfields, tunnels, generated video clips and more) combine into scenes that are never the same twice, laid out so nothing overlaps or gets cut off.
+- **Generates the visuals.** 60+ layer types (GPU shader backdrops like liquid marble, aurora and Voronoi cells, a particle flow field, 3D solids, a torus knot, an audio-reactive point sphere, a synthwave terrain flyover, a 3D equalizer city, starfields, tunnels, generated video clips and more) combine into scenes that are never the same twice, laid out so nothing overlaps or gets cut off.
 - **Plays them like a VJ.** New scenes on the bar, small mutations every 4 bars, a big switch on each drop, and 12 transitions (glitch slices, pixel melt, VHS roll, iris and others) rendered in WebGL with a CRT screen effect.
 - **Records the show.** Every play is recorded in the background. One click downloads it, with or without the song's audio.
-- **Lives in a 3D scene.** A vintage desktop computer built from CSS 3D faces sits in a Frutiger Aero landscape with scroll parallax. Click the sun for a surprise.
+- **Lives in a 3D scene.** A vintage desktop computer built from CSS 3D faces sits in a Frutiger Aero landscape with scroll parallax. A WebGL sky (god rays and light ribbons by day, aurora and shooting stars by night) pulses with the music. Click the sun for a surprise.
 
 ## How it works
 
@@ -76,11 +76,13 @@ index.html              markup for the computer, windows and dialogs
 css/style.css           themes (day Frutiger Aero, night synthwave), CSS 3D computer
 src/core.js             shared helpers, genre tables, welcome popup
 src/background.js       3D page background, scroll parallax, day/night switch
+src/skyfx.js            music-reactive WebGL sky behind the scenery
 src/audio.js            Web Audio graph
 src/analysis.js         tempo, beat grid, intensity, drops, genre
 src/player.js           loading files, demo track, transport
 src/visuals/canvas.js   canvases, palettes, seeded RNG, drawing helpers
 src/visuals/layers.js   every layer type the generator can use
+src/visuals/shaders.js  GPU shader backdrops and the particle flow field
 src/visuals/math3d.js   rotation, projection, meshes
 src/visuals/depth.js    turns flat sprites into lit 3D slabs
 src/visuals/clips.js    generated video clips, tinted to the palette

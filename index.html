@@ -25,7 +25,7 @@
 <linearGradient id="lfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ff9a"/><stop offset=".5" stop-color="#5fd13a"/><stop offset="1" stop-color="#2d8a12"/></linearGradient>
 <radialGradient id="dg" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#bfeaff" stop-opacity=".6"/><stop offset="1" stop-color="#3fa9f0" stop-opacity=".75"/></radialGradient>
 </defs></svg>
-<div class="sky dl"></div><div class="skygloss dl"></div><div class="nsky nl"></div>
+<div class="sky dl"></div><div class="skygloss dl"></div><div class="nsky nl"></div><canvas class="skyfx" id="skyfx"></canvas>
 <div class="ly nl" style="--pf:.03"><div class="stars" id="starsA"></div><div class="stars b" id="starsB"></div></div>
 <div class="rays dl"></div>
 <div class="celest"><div class="sunv" id="sunv" title="Click the sun for night mode"><div class="sunc"></div></div><div class="moonv" id="moonv" title="Click the moon for day mode"><div class="moonc"></div></div></div>
@@ -120,6 +120,7 @@
 <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" hidden>
 <script src="src/core.js"></script>
 <script src="src/background.js"></script>
+<script src="src/skyfx.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/analysis.js"></script>
 <script src="src/player.js"></script>
@@ -129,6 +130,7 @@
 <script src="src/visuals/clips.js"></script>
 <script src="src/visuals/math3d.js"></script>
 <script src="src/visuals/layers.js"></script>
+<script src="src/visuals/shaders.js"></script>
 <script src="src/visuals/presets.js"></script>
 <script src="src/visuals/generator.js"></script>
 <script src="src/director.js"></script>

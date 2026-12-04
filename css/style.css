@@ -36,6 +36,8 @@ body{margin:0;color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,sans-ser
 .night .dl{opacity:0;visibility:hidden;transition:opacity 1.6s ease .5s,visibility 0s linear 2.1s}
 .notr,.notr *,.notr *::before{transition:none!important}
 .sky,.skygloss{position:absolute;inset:0}
+.skyfx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.skyon .swoosh{display:none}
 .nsky{position:absolute;inset:0;background:linear-gradient(180deg,#05010f 0%,#14053a 30%,#3b0c66 47%,#8a1a86 57%,#ff4f9e 64%,#ff4f9e 100%)}
 .stars{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;animation:tw 2.6s ease-in-out infinite alternate}.stars.b{animation-delay:-1.3s}@keyframes tw{from{opacity:.3}to{opacity:1}}
 .rays{position:absolute;left:var(--sx);top:var(--sy);width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.24) 0deg 5deg,rgba(255,255,255,0) 5deg 16deg);-webkit-mask:radial-gradient(circle 80vmin,#000 0,transparent);mask:radial-gradient(circle 80vmin,#000 0,transparent);opacity:calc(.6 + var(--kick)*.35);animation:rays 50s linear infinite}

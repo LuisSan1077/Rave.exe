@@ -3,7 +3,7 @@
 const fbRand=r=>({zoom:rr(r,.975,1.045),rot:rr(r,-.03,.03),alpha:rr(r,.55,.88),dx:rr(r,-3,3),dy:rr(r,-3,3)});
 function rollFx(r,o={}){const f={pix:r()<.1?rr(r,3,7):0,post:r()<.12?pk(r,[3,4,5,6]):0,duo:r()<.08?1:0,hueSpd:r()<.12?rr(r,.05,.4):0,hueBeat:r()<.1,warp:r()<.16?rr(r,.002,.008):0,vhs:r()<.16?rr(r,.3,1):0,dot:r()<.08?1:0,
   invBeat:r()<.1,invDrop:r()<.35,bloom:rr(r,.2,.9),rgb:rr(r,.5,1.6),strobe:r()<.1,bars:r()<.25,pixKick:r()<.15};for(const k in o)if(k in f)f[k]=o[k];return f}
-const BUSY={clipbg:2,terrain3d:2,cubegrid3d:2,starfield3d:1,acidmelt:2,datamosh:1,iceblades:1,stickers:1,halftone:2,dotwave:2,tunnel:2,grid:1,spectrum:1,skyline:1,burst:1,spiro:1,scope:1,orbits:1,rings:1,squiggle:1};
+const BUSY={shaderfx:2,flowfield:1,clipbg:2,terrain3d:2,cubegrid3d:2,starfield3d:1,acidmelt:2,datamosh:1,iceblades:1,stickers:1,halftone:2,dotwave:2,tunnel:2,grid:1,spectrum:1,skyline:1,burst:1,spiro:1,scope:1,orbits:1,rings:1,squiggle:1};
 const HEAVY=['pix','post','duo','dot','vhs','warp'];
 function capBusy(layers){let tot=0;return layers.filter(L=>{const b=BUSY[L.type]||0;if(!b)return true;const lim=layers.some(l=>LT[l.type].obj)?3:4;if(tot+b>lim)return false;tot+=b;return true})}
 function capFx(f,keep){const on=HEAVY.filter(k=>f[k]&&k!==keep);const room=keep&&f[keep]?1:2;for(const k of on.slice(room))f[k]=0;return f}
@@ -41,7 +41,9 @@ function layout(r,layers){const objs=layers.filter(L=>LT[L.type].obj).sort((p,q)
   while(objs.length&&!arrange(objs,layers))objs.pop().drop=1;
   return layers.filter(L=>!L.drop)}
 const recentT=[];const wOf=(pool,k)=>pool[k]*(recentT.includes(k)?.12:1);
-function addLayer(r,layers,pool){const keys=Object.keys(pool).filter(k=>pool[k]>0&&!layers.some(l=>l.type===k));if(!keys.length)return;let tot=keys.reduce((a,k)=>a+wOf(pool,k),0),u=r()*tot,p=keys[0];for(const k of keys){u-=wOf(pool,k);if(u<=0){p=k;break}}layers.push({type:p,...LT[p].make(r)})}
+/* full-screen backdrops paint over each other, so a scene gets at most one */
+const FULLBG=new Set(['clipbg','acidmelt','shaderfx']);
+function addLayer(r,layers,pool){const hasBg=layers.some(l=>FULLBG.has(l.type)),keys=Object.keys(pool).filter(k=>pool[k]>0&&!layers.some(l=>l.type===k)&&!(hasBg&&FULLBG.has(k)));if(!keys.length)return;let tot=keys.reduce((a,k)=>a+wOf(pool,k),0),u=r()*tot,p=keys[0];for(const k of keys){u-=wOf(pool,k);if(u<=0){p=k;break}}layers.push({type:p,...LT[p].make(r)})}
 function buildProc(seed,fam,energy){const r=mulberry(seed),P=makePalette(r,fam),pool={...(WEIGHTS[P.fam]||WEIGHTS.free)},layers=[];const n=2+Math.round(clamp(energy,0,1)*2+r());for(let i=0;i<n;i++){if(layers.filter(l=>LT[l.type].obj).length>=2)for(const k in pool)if(LT[k].obj)pool[k]=0;addLayer(r,layers,pool)}
   const S=sceneBase(seed,r,P,layers);S.name='Generated #'+seed.toString(16).toUpperCase().padStart(8,'0').slice(0,6);return S}
 function buildPreset(i,seed){const r=mulberry(seed),pr=PRESETS[i],P={...PAL[pr[2]],fam:pr[1]};
