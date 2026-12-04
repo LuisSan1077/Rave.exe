@@ -136,7 +136,12 @@ const PRESETS=[
   ['Pastel Melt','y2k','aeroPastel',['acidmelt','gelstack'],{}],
   ['Ice Cream Chrome','y2k','iceChrome',['chromering','hearts','sparkfield'],{}],
   ['Bubble Butterfly OS','y2k','aeroPastel',['aeroorbs','winstack','butterflies'],{}],
-  ['Glitch Garden','phosphor','phosphor',['dotwave','datamosh','datastrip'],{}]
+  ['Glitch Garden','phosphor','phosphor',['dotwave','datamosh','datastrip'],{}],
+  ['Liquid Dream','neon','ultraviolet',[['shaderfx',{mode:'liquid'}],['torus3d',{kind:'knot'}]],{}],
+  ['Aurora Rave','neon','cyberBlue',[['shaderfx',{mode:'aurora'}],'terrain3d'],{}],
+  ['Cell Division','chrome','chromeIce',[['shaderfx',{mode:'cells'}],['solid3d',{mode:'glass'}]],{}],
+  ['Mandala.exe','neon','sunsetGrid',[['shaderfx',{mode:'kaleido'}],'sparkfield'],{}],
+  ['Current','phosphor','phosphor',['flowfield',['solid3d',{mode:'wire'}]],{}]
 ];
 const HERO=[['heroPhos','phosphor','phosphor','Green Phosphor'],['heroCity','neon','cyberBlue','Cyber City'],['heroChrome','chrome','chromeBW','Chrome Street'],['heroY2K','y2k','bubblegum','Y2K Desktop']];
 
